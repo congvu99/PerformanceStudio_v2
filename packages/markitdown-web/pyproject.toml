@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "markitdown-web"
+dynamic = ["version"]
+description = "A local web interface for converting files to Markdown with MarkItDown."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = []
+authors = [
+  { name = "Microsoft Corporation" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
+]
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "python-multipart",
+  "markitdown[all]>=0.1.1,<0.2.0",
+]
+
+[project.scripts]
+markitdown-web = "markitdown_web.__main__:main"
+
+[tool.hatch.version]
+path = "src/markitdown_web/__about__.py"
+
+[tool.hatch.envs.types]
+extra-dependencies = [
+  "mypy>=1.0.0",
+]
+[tool.hatch.envs.types.scripts]
+check = "mypy --install-types --non-interactive {args:src/markitdown_web}"
+
+[tool.coverage.run]
+source_pkgs = ["markitdown_web"]
+branch = true
+parallel = true
+omit = [
+  "src/markitdown_web/__about__.py",
+]
+
+[tool.coverage.paths]
+markitdown_web = ["src/markitdown_web", "*/markitdown-web/src/markitdown_web"]
+tests = ["tests", "*/markitdown-web/tests"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/markitdown_web", "README.md"]
